@@ -1,0 +1,224 @@
+Project Overview:
+
+Business Problem: 
+
+To ensure there is no discrimination between employees, 
+it is imperative for the Human Resources department of Company X to maintain a salary range for each employee with a similar profile. 
+Apart from the existing salary, a considerable number of factors, such as an employee’s experience and other abilities, 
+are evaluated during interviews. Given the data related to individuals who applied to Company X, models can be built that 
+automatically determine the salary to be offered if a prospective candidate is selected.
+ This model seeks to minimize human judgment in salary decisions.
+
+
+Goal & Objective: 
+
+The objective of this exercise is to build a model, using historical data, 
+that will determine the salary to be offered to an employee, minimizing manual judgment in the selection process.
+ The approach aims to be robust and eliminate any discrimination in salary among employees with similar profiles.
+
+ SALARY PREDICTOR:
+ =========================
+
+
+
+ Introduction:
+ --------------
+ My project centers on machine learning, with Streamlit serving as the user interface. 
+ The core concept is an end-to-end pipeline for predicting a candidate's salary, which involves Exploratory Data Analysis (EDA),
+ model training, and evaluation. I used a Linear Regression model as a baseline and then a more robust Random Forest Regressor
+to make the final predictions. Model performance was evaluated using metrics such as Root Mean Squared Error (RMSE) and
+ Relative Standard Error (RSE) to ensure accuracy and fairness. The Streamlit app then visualizes these predictions, 
+ allowing users to interact with the model and receive transparent salary estimates.
+
+
+-------------------------------------------------------------------------------------------------------------------
+
+ EXPLORATORY DATA ANALYSIS(EDA):
+ ------------------------------
+Library Imports & Display Settings:
+->Imported essential libraries (pandas, numpy, matplotlib, seaborn) and configured display options for better visualization.
+
+Loading & Inspecting Data:
+->Loaded the dataset and performed basic exploration to understand columns, data types, and general structure.
+
+Handling Missing Values:
+ ->Visualized missing data using a heatmap.
+->Dropped rows with missing Expected_CTC.
+->Filled categorical columns with "Unknown" or domain-specific defaults (No_Appraisal, N).
+->Imputed numerical columns with median values and filled education-related columns with No_Degree or 0 for years.
+
+Data Cleaning & Final Checks:
+->Verified remaining missing values.
+->Checked for duplicates.
+->Saved the cleaned dataset for modeling.
+
+Univariate Analysis:
+->Explored distributions of categorical variables using count plots.
+->Plotted histograms and KDEs for numerical variables, including Expected_CTC.
+->Checked skewness and kurtosis for target and key features.
+
+Outlier Detection & Treatment:
+->Visualized outliers using boxplots and scatter plots.
+->Capped outliers in key numerical columns (Expected_CTC, Total_Experience, Current_CTC) using the IQR method.
+->Verified distributions post-capping.
+
+Bivariate & Group Analysis:
+->Investigated relationships between categorical features (e.g., Department, Role, Education) and Expected_CTC via boxplots and bar plots.
+->Examined correlations between numerical features using a heatmap.
+->Created interaction plots for Department vs Experience vs Expected_CTC.
+
+Skewness & Transformation:
+Checked skewness for numeric features and visualized distributions.
+Applied log transformation on Expected_CTC for normalization where necessary.
+
+Fairness-Oriented Analysis:
+->Compared average Expected_CTC across departments, education levels, and preferred locations to ensure balanced salary evaluation.
+
+EDA Summary:
+->Dataset cleaned, missing values handled, outliers treated.
+->Visualizations provided insights on distributions, correlations, and fairness across employee profiles.
+->Cleaned dataset saved for model training (cleaned_data.csv).
+
+-------------------------------------------------------------------------------------------------------------------
+
+PREPROCESSING:
+Imports & Setup:
+->Libraries for data handling, preprocessing, and model pipelines are imported (pandas, sklearn modules).
+->Constants are defined: TARGET_COLUMN (Expected_CTC), sensitive features (Department and Gender), test split size, and random state.
+
+
+Function preprocess_data:
+->Splits the dataframe into features (X) and target (y), dropping sensitive features from X for fairness.
+->Identifies numeric and categorical features automatically.
+
+
+Transformers:
+->Numeric Transformer: Imputes missing values with the median and scales features using StandardScaler.
+->Categorical Transformer: Imputes missing values with the most frequent value and encodes categories using one-hot encoding.
+->OneHotEncoder is version-compatible to handle sparse outputs in different sklearn versions.
+
+Column Transformer:
+->Combines numeric and categorical transformers to preprocess all features in one step.
+
+
+Train-Test Split:
+->Splits data into training and testing sets, stratifying by the first sensitive feature (e.g., Department) if present.
+
+
+Return Values:
+->X_train, X_test, y_train, y_test ->for model training and evaluation.
+->sensitive_train, sensitive_test -> for fairness analysis.
+->preprocessor -> the fitted preprocessing pipeline ready for model training.
+--------------------------------------------------------------------------------------------------------
+FAIRNESS:
+
+Function check_fairness:
+Purpose: Evaluate model predictions for fairness across sensitive features (e.g., Department, Gender).
+Steps:
+->Exclude target and sensitive features from predictors.
+->Predict salaries using the trained model.
+->Calculate average predicted salary per sensitive group.
+->Compute disparate impact (ratio of high-salary prediction rates between groups).
+->Evaluate Equal Opportunity (true positives among high-salary candidates).
+->Evaluate Equalized Odds (differences in TPR & FPR between groups).
+->Generate and save plots for visual analysis (avg_predicted_salary, disparate_impact, equalized_odds).
+
+Function mitigate_bias:
+Purpose: Reduce bias by balancing the training dataset across sensitive groups.
+Steps:
+->Add target and sensitive feature to training data.
+->Identify the maximum group size among sensitive groups.
+->Upsample smaller groups to match the largest group.
+->Return a balanced training dataset (X_balanced, y_balanced) ready for model training.
+
+This workflow ensures that the model predictions are fair and reduces bias in underrepresented groups.
+--------------------------------------------------------------------------------------------------------------------
+Model Training & Prediction
+-----------------------------
+1. Training the Salary Prediction Model
+  Data Loading & Preprocessing:
+   > Dataset (cleaned_data.csv) is loaded and preprocessed using the preprocess_data pipeline.
+    >  Sensitive features like Department, Education, Current_Location, and experience-related columns are separated for fairness analysis.
+     > Numeric columns are scaled and imputed; categorical columns are imputed and one-hot encoded.
+
+Model Training:
+ > Linear Regression and Random Forest Regressor are trained using a pipeline that includes preprocessing.
+ > Random Forest parameters: n_estimators=200, min_samples_split=2, max_depth=None, random_state=42.
+
+Model Evaluation:
+ > Models are evaluated on RMSE and R².
+ > The model with better RMSE (usually Random Forest) is selected as the best model.
+
+Fairness Analysis:
+ > Before bias mitigation, model predictions are checked across sensitive features for:
+ > Average predicted salary
+ > Disparate Impact
+ > Equal Opportunity
+ > Equalized Odds
+
+Bias Mitigation:
+ > Training data is balanced across sensitive groups by upsampling smaller groups.
+ > The best model is retrained on balanced data to ensure fairness.
+
+Model Saving:
+ > The fairness-adjusted model, along with column info (numeric, categorical, medians), is saved using joblib for future predictions.
+
+2. Making Predictions for New Candidates
+
+Preprocessing New Data:
+ > Missing numeric values are filled using training medians.
+ > Missing categorical values are filled with "Unknown".
+ > Features are transformed using the saved preprocessing pipeline.
+
+Prediction Logic:
+ > The Random Forest model predicts expected salaries for each candidate.
+ > Provides Predicted Salary, Minimum, and Maximum Salary across all trees.
+
+
+Output Formatting:
+
+ > Salary predictions are formatted with commas and two decimal points.
+ > Results can be displayed in a clean table including candidate details like location, department, role, and predicted salary range.
+
+{Example Usage:
+
+example_candidates = pd.DataFrame([
+    {"Preferred_location": "New York", "Current_CTC": 120000, "Department": "Engineering",
+     "Role": "Software Engineer", "Organization": "TechCorp", "Inhand_Offer": 10000, "No_Of_Companies_worked": 2},
+    {"Preferred_location": "San Francisco", "Current_CTC": 95000, "Department": "Marketing",
+     "Role": "Marketing Analyst", "Organization": "MarketInc", "Inhand_Offer": 5000, "No_Of_Companies_worked": 1},
+])
+results = predict_salary(example_candidates)
+print_table(results)
+}
+
+
+Output Example Table:
+______________________________________________________________________________________________________________________________________________________________
+| Preferred_location | Current_CTC | Department | Role | Organization | Inhand_Offer | No_Of_Companies_worked | Predicted_Salary | Salary_Min | Salary_Max |
+|------------------|------------|-----------|------|--------------|--------------|------------------------|----------------|-----------|-----------|
+| New York | 120000 | Engineering | Software Engineer | TechCorp | 10000 | 2 | 140,000.00 | 135,000.00 | 145,000.00 |
+________________________________________________________________________________________________________________________________________________________________
+
+STREAMLIT:
+A user-friendly web interface was built using Streamlit to allow HR personnel to predict candidate salaries in real time.
+ Users can input key candidate information such as location, department, role, current CTC, organization, in-hand offer, and work experience. 
+ The app preprocesses the input using the trained pipeline, predicts the expected salary, and provides a salary range (min, mean, max) for transparency. 
+ This interactive tool ensures fair and data-driven salary recommendations, making the model accessible to non-technical users.
+
+
+
+
+SUMMARY:
+ The  Salary Predictor is a data-driven solution for predicting candidate salaries
+ while ensuring fairness across sensitive features like department, education, and location.
+
+Why this approach:
+>educes human bias and ensures equitable salary decisions.
+>Uses robust models (Linear Regression & Random Forest) for accurate predictions.
+>Incorporates fairness checks and bias mitigation for transparent, unbiased outcomes.
+>Provides an interactive Streamlit app for HR teams to predict salaries with ranges.
+
+Conclusion:
+This project delivers a reliable, fair, and user-friendly salary prediction system, 
+combining accuracy, fairness, and usability to support consistent HR decisions.

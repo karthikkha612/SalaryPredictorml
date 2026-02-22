@@ -1,0 +1,924 @@
+
+------------------------------------------------------------
+
+ Loading dataset...
+ Dataset loaded: 25000 rows, 29 columns
+
+------------------------------------------------------------
+
+ℹUsing sensitive features: ['Department', 'Education', 'Total_Experience', 'Total_Experience_in_field_applied']
+ Preprocessing data...
+Preprocessing completed
+
+------------------------------------------------------------
+
+i Numeric and categorical column info saved.
+
+------------------------------------------------------------
+
+ Training Linear Regression...
+Linear Regression trained
+ Training Random Forest (updated for better variation)...
+ Random Forest trained
+
+------------------------------------------------------------
+
+ Model Evaluation:
+🔹 Linear Regression    | RMSE: 101808.53 | R²:   0.99
+🔹 Random Forest            | RMSE: 70709.57 | R²:   1.00
+
+------------------------------------------------------------
+
+ Best model selected: Random Forest
+
+------------------------------------------------------------
+
+Fairness check BEFORE bias mitigation...
+
+🔹 Fairness Check: Average Predicted Salary by Department
+  Department = Accounts: Avg Predicted Salary = 1988518.61
+  Department = Analytics/BI: Avg Predicted Salary = 2235066.19
+  Department = Banking: Avg Predicted Salary = 2450492.71
+  Department = Education: Avg Predicted Salary = 2010679.75
+  Department = Engineering: Avg Predicted Salary = 2401014.27
+  Department = HR: Avg Predicted Salary = 2249869.36
+  Department = Healthcare: Avg Predicted Salary = 2447423.52
+  Department = IT-Software: Avg Predicted Salary = 2391090.91
+  Department = Marketing: Avg Predicted Salary = 2248830.26
+  Department = Others: Avg Predicted Salary = 2354508.64
+  Department = Sales: Avg Predicted Salary = 2363074.39
+  Department = Top Management: Avg Predicted Salary = 2775648.24
+  Department = Unknown: Avg Predicted Salary = 1821408.67
+  Disparity between groups = 954239.58
+
+🔹 Disparate Impact Ratio by Department (min/max high salary rate)
+Department
+Accounts          0.272321
+Analytics/BI      0.508353
+Banking           0.571795
+Education         0.392308
+Engineering       0.534884
+HR                0.512563
+Healthcare        0.565534
+IT-Software       0.560185
+Marketing         0.474790
+Others            0.524510
+Sales             0.522613
+Top Management    0.696319
+Unknown           0.377698
+Name: Predicted, dtype: float64
+  Overall Disparate Impact Ratio: 0.391
+
+🔹 Equal Opportunity (High Salary True Positives) by Department:
+Department
+Accounts          1.0
+Analytics/BI      1.0
+Banking           1.0
+Education         1.0
+Engineering       1.0
+HR                1.0
+Healthcare        1.0
+IT-Software       1.0
+Marketing         1.0
+Others            1.0
+Sales             1.0
+Top Management    1.0
+Unknown           1.0
+Name: HighPred, dtype: float64
+  Equal Opportunity Disparity: 0.000
+
+🔹 Equalized Odds (TPR & FPR) by Department:
+ TPR (High Salary) by Group:
+ Department
+Accounts          1.0
+Analytics/BI      1.0
+Banking           1.0
+Education         1.0
+Engineering       1.0
+HR                1.0
+Healthcare        1.0
+IT-Software       1.0
+Marketing         1.0
+Others            1.0
+Sales             1.0
+Top Management    1.0
+Unknown           1.0
+Name: HighPred, dtype: float64
+ FPR (Low Salary) by Group:
+ Department
+Accounts          0.151042
+Analytics/BI      0.360248
+Banking           0.369811
+Education         0.302941
+Engineering       0.357143
+HR                0.370130
+Healthcare        0.367491
+IT-Software       0.383117
+Marketing         0.271137
+Others            0.348993
+Sales             0.349315
+Top Management    0.533019
+Unknown           0.249458
+Name: HighPred, dtype: float64
+  Equalized Odds Disparity: 0.382
+
+🔹 Fairness Check: Average Predicted Salary by Education
+  Education = Doctorate: Avg Predicted Salary = 2785416.58
+  Education = Grad: Avg Predicted Salary = 2087870.00
+  Education = PG: Avg Predicted Salary = 2468597.77
+  Education = Under Grad: Avg Predicted Salary = 1739163.86
+  Disparity between groups = 1046252.72
+
+🔹 Disparate Impact Ratio by Education (min/max high salary rate)
+Education
+Doctorate     0.647200
+Grad          0.528455
+PG            0.528302
+Under Grad    0.295673
+Name: Predicted, dtype: float64
+  Overall Disparate Impact Ratio: 0.457
+
+🔹 Equal Opportunity (High Salary True Positives) by Education:
+Education
+Doctorate     1.0
+Grad          1.0
+PG            1.0
+Under Grad    1.0
+Name: HighPred, dtype: float64
+  Equal Opportunity Disparity: 0.000
+
+🔹 Equalized Odds (TPR & FPR) by Education:
+ TPR (High Salary) by Group:
+ Education
+Doctorate     1.0
+Grad          1.0
+PG            1.0
+Under Grad    1.0
+Name: HighPred, dtype: float64
+ FPR (Low Salary) by Group:
+ Education
+Doctorate     0.401628
+Grad          0.433040
+PG            0.306358
+Under Grad    0.218667
+Name: HighPred, dtype: float64
+  Equalized Odds Disparity: 0.214
+
+🔹 Fairness Check: Average Predicted Salary by Total_Experience
+  Total_Experience = 0.0: Avg Predicted Salary = 584799.04
+  Total_Experience = 1.0: Avg Predicted Salary = 693330.26
+  Total_Experience = 2.0: Avg Predicted Salary = 695876.52
+  Total_Experience = 3.0: Avg Predicted Salary = 917876.03
+  Total_Experience = 4.0: Avg Predicted Salary = 1027072.29
+  Total_Experience = 5.0: Avg Predicted Salary = 1065017.05
+  Total_Experience = 6.0: Avg Predicted Salary = 1596504.83
+  Total_Experience = 7.0: Avg Predicted Salary = 1680393.63
+  Total_Experience = 8.0: Avg Predicted Salary = 1579195.59
+  Total_Experience = 9.0: Avg Predicted Salary = 1715849.83
+  Total_Experience = 10.0: Avg Predicted Salary = 2260391.83
+  Total_Experience = 11.0: Avg Predicted Salary = 2285997.71
+  Total_Experience = 12.0: Avg Predicted Salary = 2319616.12
+  Total_Experience = 13.0: Avg Predicted Salary = 2331556.57
+  Total_Experience = 14.0: Avg Predicted Salary = 2348897.51
+  Total_Experience = 15.0: Avg Predicted Salary = 2554381.15
+  Total_Experience = 16.0: Avg Predicted Salary = 3408351.27
+  Total_Experience = 17.0: Avg Predicted Salary = 3310721.09
+  Total_Experience = 18.0: Avg Predicted Salary = 3176604.52
+  Total_Experience = 19.0: Avg Predicted Salary = 3309440.14
+  Total_Experience = 20.0: Avg Predicted Salary = 3313966.52
+  Total_Experience = 21.0: Avg Predicted Salary = 3321716.59
+  Total_Experience = 22.0: Avg Predicted Salary = 3300333.40
+  Total_Experience = 23.0: Avg Predicted Salary = 3324149.81
+  Total_Experience = 24.0: Avg Predicted Salary = 3290553.15
+  Total_Experience = 25.0: Avg Predicted Salary = 3235116.14
+  Disparity between groups = 2823552.23
+
+🔹 Disparate Impact Ratio by Total_Experience (min/max high salary rate)
+Total_Experience
+0.0     0.000000
+1.0     0.000000
+2.0     0.000000
+3.0     0.000000
+4.0     0.000000
+5.0     0.000000
+6.0     0.149758
+7.0     0.185393
+8.0     0.139423
+9.0     0.160000
+10.0    0.517949
+11.0    0.531250
+12.0    0.520619
+13.0    0.578947
+14.0    0.592179
+15.0    0.685083
+16.0    0.902913
+17.0    0.894180
+18.0    0.855000
+19.0    0.875598
+20.0    0.893855
+21.0    0.910000
+22.0    0.847716
+23.0    0.892308
+24.0    0.881081
+25.0    0.853535
+Name: Predicted, dtype: float64
+  Overall Disparate Impact Ratio: 0.000
+
+🔹 Equal Opportunity (High Salary True Positives) by Total_Experience:
+Total_Experience
+6.0     1.0
+7.0     1.0
+8.0     1.0
+10.0    1.0
+11.0    1.0
+12.0    1.0
+13.0    1.0
+14.0    1.0
+15.0    1.0
+16.0    1.0
+17.0    1.0
+18.0    1.0
+19.0    1.0
+20.0    1.0
+21.0    1.0
+22.0    1.0
+23.0    1.0
+24.0    1.0
+25.0    1.0
+Name: HighPred, dtype: float64
+  Equal Opportunity Disparity: 0.000
+
+🔹 Equalized Odds (TPR & FPR) by Total_Experience:
+ TPR (High Salary) by Group:
+ Total_Experience
+6.0     1.0
+7.0     1.0
+8.0     1.0
+10.0    1.0
+11.0    1.0
+12.0    1.0
+13.0    1.0
+14.0    1.0
+15.0    1.0
+16.0    1.0
+17.0    1.0
+18.0    1.0
+19.0    1.0
+20.0    1.0
+21.0    1.0
+22.0    1.0
+23.0    1.0
+24.0    1.0
+25.0    1.0
+Name: HighPred, dtype: float64
+ FPR (Low Salary) by Group:
+ Total_Experience
+0.0     0.000000
+1.0     0.000000
+2.0     0.000000
+3.0     0.000000
+4.0     0.000000
+5.0     0.000000
+6.0     0.141463
+7.0     0.171429
+8.0     0.135266
+9.0     0.160000
+10.0    0.510417
+11.0    0.494382
+12.0    0.486188
+13.0    0.546392
+14.0    0.557576
+15.0    0.612245
+16.0    0.701493
+17.0    0.750000
+18.0    0.677778
+19.0    0.701149
+20.0    0.720588
+21.0    0.783133
+22.0    0.629630
+23.0    0.764045
+24.0    0.706667
+25.0    0.666667
+Name: HighPred, dtype: float64
+  Equalized Odds Disparity: 0.783
+
+🔹 Fairness Check: Average Predicted Salary by Total_Experience_in_field_applied
+  Total_Experience_in_field_applied = 0: Avg Predicted Salary = 1331725.43
+  Total_Experience_in_field_applied = 1: Avg Predicted Salary = 1640093.69
+  Total_Experience_in_field_applied = 2: Avg Predicted Salary = 1762351.55
+  Total_Experience_in_field_applied = 3: Avg Predicted Salary = 2003254.14
+  Total_Experience_in_field_applied = 4: Avg Predicted Salary = 2101383.76
+  Total_Experience_in_field_applied = 5: Avg Predicted Salary = 2297780.57
+  Total_Experience_in_field_applied = 6: Avg Predicted Salary = 2434389.98
+  Total_Experience_in_field_applied = 7: Avg Predicted Salary = 2527471.18
+  Total_Experience_in_field_applied = 8: Avg Predicted Salary = 2549359.25
+  Total_Experience_in_field_applied = 9: Avg Predicted Salary = 2717199.19
+  Total_Experience_in_field_applied = 10: Avg Predicted Salary = 2784107.02
+  Total_Experience_in_field_applied = 11: Avg Predicted Salary = 2985529.17
+  Total_Experience_in_field_applied = 12: Avg Predicted Salary = 3019924.42
+  Total_Experience_in_field_applied = 13: Avg Predicted Salary = 3022816.40
+  Total_Experience_in_field_applied = 14: Avg Predicted Salary = 3019303.20
+  Total_Experience_in_field_applied = 15: Avg Predicted Salary = 3201834.09
+  Total_Experience_in_field_applied = 16: Avg Predicted Salary = 3370271.07
+  Total_Experience_in_field_applied = 17: Avg Predicted Salary = 3458539.76
+  Total_Experience_in_field_applied = 18: Avg Predicted Salary = 3490317.87
+  Total_Experience_in_field_applied = 19: Avg Predicted Salary = 3440020.24
+  Total_Experience_in_field_applied = 20: Avg Predicted Salary = 3139372.41
+  Total_Experience_in_field_applied = 21: Avg Predicted Salary = 3497106.69
+  Total_Experience_in_field_applied = 22: Avg Predicted Salary = 3049752.44
+  Total_Experience_in_field_applied = 23: Avg Predicted Salary = 3299713.04
+  Total_Experience_in_field_applied = 24: Avg Predicted Salary = 3109645.31
+  Total_Experience_in_field_applied = 25: Avg Predicted Salary = 3308782.24
+  Disparity between groups = 2165381.26
+
+🔹 Disparate Impact Ratio by Total_Experience_in_field_applied (min/max high salary rate)
+Total_Experience_in_field_applied
+0     0.176812
+1     0.275311
+2     0.290828
+3     0.361930
+4     0.405325
+5     0.495238
+6     0.545126
+7     0.585366
+8     0.609442
+9     0.712195
+10    0.724719
+11    0.775758
+12    0.797203
+13    0.777778
+14    0.813559
+15    0.857143
+16    0.916667
+17    0.888889
+18    0.867925
+19    0.927273
+20    0.800000
+21    0.942308
+22    0.828571
+23    0.846154
+24    1.000000
+25    1.000000
+Name: Predicted, dtype: float64
+  Overall Disparate Impact Ratio: 0.177
+
+🔹 Equal Opportunity (High Salary True Positives) by Total_Experience_in_field_applied:
+Total_Experience_in_field_applied
+0     1.0
+1     1.0
+2     1.0
+3     1.0
+4     1.0
+5     1.0
+6     1.0
+7     1.0
+8     1.0
+9     1.0
+10    1.0
+11    1.0
+12    1.0
+13    1.0
+14    1.0
+15    1.0
+16    1.0
+17    1.0
+18    1.0
+19    1.0
+20    1.0
+21    1.0
+22    1.0
+23    1.0
+24    1.0
+25    1.0
+Name: HighPred, dtype: float64
+  Equal Opportunity Disparity: 0.000
+
+🔹 Equalized Odds (TPR & FPR) by Total_Experience_in_field_applied:
+ TPR (High Salary) by Group:
+ Total_Experience_in_field_applied
+0     1.0
+1     1.0
+2     1.0
+3     1.0
+4     1.0
+5     1.0
+6     1.0
+7     1.0
+8     1.0
+9     1.0
+10    1.0
+11    1.0
+12    1.0
+13    1.0
+14    1.0
+15    1.0
+16    1.0
+17    1.0
+18    1.0
+19    1.0
+20    1.0
+21    1.0
+22    1.0
+23    1.0
+24    1.0
+25    1.0
+Name: HighPred, dtype: float64
+ FPR (Low Salary) by Group:
+ Total_Experience_in_field_applied
+0     0.099842
+1     0.179074
+2     0.178756
+3     0.237179
+4     0.276978
+5     0.374016
+6     0.411215
+7     0.451613
+8     0.491620
+9     0.601351
+10    0.608000
+11    0.614583
+12    0.650602
+13    0.643836
+14    0.661538
+15    0.642857
+16    0.741935
+17    0.666667
+18    0.461538
+19    0.714286
+20    0.592593
+21    0.850000
+22    0.684211
+23    0.714286
+24    1.000000
+25    1.000000
+Name: HighPred, dtype: float64
+  Equalized Odds Disparity: 0.900
+
+------------------------------------------------------------
+
+Applying bias mitigation on training data for multiple sensitive features
+🔄 Balancing training data across sensitive groups...
+ ✅ Bias mitigation complete. Data balanced to 2222 samples per group.
+Bias mitigation applied for all sensitive features.
+
+------------------------------------------------------------
+
+Retraining best model on balanced data...
+Fairness-adjusted model trained
+
+------------------------------------------------------------
+
+Fairness check AFTER bias mitigation...
+
+🔹 Fairness Check: Average Predicted Salary by Department
+  Department = Accounts: Avg Predicted Salary = 1988369.16
+  Department = Analytics/BI: Avg Predicted Salary = 2235164.12
+  Department = Banking: Avg Predicted Salary = 2451605.07
+  Department = Education: Avg Predicted Salary = 2010928.64
+  Department = Engineering: Avg Predicted Salary = 2402932.59
+  Department = HR: Avg Predicted Salary = 2251405.13
+  Department = Healthcare: Avg Predicted Salary = 2446940.65
+  Department = IT-Software: Avg Predicted Salary = 2389694.65
+  Department = Marketing: Avg Predicted Salary = 2249078.51
+  Department = Others: Avg Predicted Salary = 2354094.22
+  Department = Sales: Avg Predicted Salary = 2364144.02
+  Department = Top Management: Avg Predicted Salary = 2777079.57
+  Department = Unknown: Avg Predicted Salary = 1823028.93
+  Disparity between groups = 954050.65
+
+🔹 Disparate Impact Ratio by Department (min/max high salary rate)
+Department
+Accounts          0.272321
+Analytics/BI      0.510740
+Banking           0.571795
+Education         0.392308
+Engineering       0.532300
+HR                0.510050
+Healthcare        0.565534
+IT-Software       0.560185
+Marketing         0.476891
+Others            0.529412
+Sales             0.520101
+Top Management    0.696319
+Unknown           0.375899
+Name: Predicted, dtype: float64
+  Overall Disparate Impact Ratio: 0.391
+
+🔹 Equal Opportunity (High Salary True Positives) by Department:
+Department
+Accounts          1.0
+Analytics/BI      1.0
+Banking           1.0
+Education         1.0
+Engineering       1.0
+HR                1.0
+Healthcare        1.0
+IT-Software       1.0
+Marketing         1.0
+Others            1.0
+Sales             1.0
+Top Management    1.0
+Unknown           1.0
+Name: HighPred, dtype: float64
+  Equal Opportunity Disparity: 0.000
+
+🔹 Equalized Odds (TPR & FPR) by Department:
+ TPR (High Salary) by Group:
+ Department
+Accounts          1.0
+Analytics/BI      1.0
+Banking           1.0
+Education         1.0
+Engineering       1.0
+HR                1.0
+Healthcare        1.0
+IT-Software       1.0
+Marketing         1.0
+Others            1.0
+Sales             1.0
+Top Management    1.0
+Unknown           1.0
+Name: HighPred, dtype: float64
+ FPR (Low Salary) by Group:
+ Department
+Accounts          0.151042
+Analytics/BI      0.363354
+Banking           0.369811
+Education         0.302941
+Engineering       0.353571
+HR                0.366883
+Healthcare        0.367491
+IT-Software       0.383117
+Marketing         0.274052
+Others            0.355705
+Sales             0.345890
+Top Management    0.533019
+Unknown           0.247289
+Name: HighPred, dtype: float64
+  Equalized Odds Disparity: 0.382
+
+🔹 Fairness Check: Average Predicted Salary by Education
+  Education = Doctorate: Avg Predicted Salary = 2785232.83
+  Education = Grad: Avg Predicted Salary = 2088787.96
+  Education = PG: Avg Predicted Salary = 2469574.12
+  Education = Under Grad: Avg Predicted Salary = 1739959.13
+  Disparity between groups = 1045273.70
+
+🔹 Disparate Impact Ratio by Education (min/max high salary rate)
+Education
+Doctorate     0.646400
+Grad          0.526829
+PG            0.528302
+Under Grad    0.298077
+Name: Predicted, dtype: float64
+  Overall Disparate Impact Ratio: 0.461
+
+🔹 Equal Opportunity (High Salary True Positives) by Education:
+Education
+Doctorate     1.0
+Grad          1.0
+PG            1.0
+Under Grad    1.0
+Name: HighPred, dtype: float64
+  Equal Opportunity Disparity: 0.000
+
+🔹 Equalized Odds (TPR & FPR) by Education:
+ TPR (High Salary) by Group:
+ Education
+Doctorate     1.0
+Grad          1.0
+PG            1.0
+Under Grad    1.0
+Name: HighPred, dtype: float64
+ FPR (Low Salary) by Group:
+ Education
+Doctorate     0.400271
+Grad          0.431085
+PG            0.306358
+Under Grad    0.221333
+Name: HighPred, dtype: float64
+  Equalized Odds Disparity: 0.210
+
+🔹 Fairness Check: Average Predicted Salary by Total_Experience
+  Total_Experience = 0.0: Avg Predicted Salary = 589029.65
+  Total_Experience = 1.0: Avg Predicted Salary = 694499.60
+  Total_Experience = 2.0: Avg Predicted Salary = 695561.09
+  Total_Experience = 3.0: Avg Predicted Salary = 917603.80
+  Total_Experience = 4.0: Avg Predicted Salary = 1026729.72
+  Total_Experience = 5.0: Avg Predicted Salary = 1065933.72
+  Total_Experience = 6.0: Avg Predicted Salary = 1595871.36
+  Total_Experience = 7.0: Avg Predicted Salary = 1681014.47
+  Total_Experience = 8.0: Avg Predicted Salary = 1580973.02
+  Total_Experience = 9.0: Avg Predicted Salary = 1713274.53
+  Total_Experience = 10.0: Avg Predicted Salary = 2261766.49
+  Total_Experience = 11.0: Avg Predicted Salary = 2284886.01
+  Total_Experience = 12.0: Avg Predicted Salary = 2317903.91
+  Total_Experience = 13.0: Avg Predicted Salary = 2331485.24
+  Total_Experience = 14.0: Avg Predicted Salary = 2346842.69
+  Total_Experience = 15.0: Avg Predicted Salary = 2553972.37
+  Total_Experience = 16.0: Avg Predicted Salary = 3409212.00
+  Total_Experience = 17.0: Avg Predicted Salary = 3310564.49
+  Total_Experience = 18.0: Avg Predicted Salary = 3179470.23
+  Total_Experience = 19.0: Avg Predicted Salary = 3310719.92
+  Total_Experience = 20.0: Avg Predicted Salary = 3316030.57
+  Total_Experience = 21.0: Avg Predicted Salary = 3324904.35
+  Total_Experience = 22.0: Avg Predicted Salary = 3303600.67
+  Total_Experience = 23.0: Avg Predicted Salary = 3324116.62
+  Total_Experience = 24.0: Avg Predicted Salary = 3291851.74
+  Total_Experience = 25.0: Avg Predicted Salary = 3235728.08
+  Disparity between groups = 2820182.35
+
+🔹 Disparate Impact Ratio by Total_Experience (min/max high salary rate)
+Total_Experience
+0.0     0.000000
+1.0     0.000000
+2.0     0.000000
+3.0     0.000000
+4.0     0.000000
+5.0     0.000000
+6.0     0.154589
+7.0     0.191011
+8.0     0.144231
+9.0     0.148571
+10.0    0.517949
+11.0    0.520833
+12.0    0.505155
+13.0    0.588517
+14.0    0.586592
+15.0    0.685083
+16.0    0.907767
+17.0    0.894180
+18.0    0.855000
+19.0    0.875598
+20.0    0.893855
+21.0    0.910000
+22.0    0.852792
+23.0    0.892308
+24.0    0.881081
+25.0    0.858586
+Name: Predicted, dtype: float64
+  Overall Disparate Impact Ratio: 0.000
+
+🔹 Equal Opportunity (High Salary True Positives) by Total_Experience:
+Total_Experience
+6.0     1.0
+7.0     1.0
+8.0     1.0
+10.0    1.0
+11.0    1.0
+12.0    1.0
+13.0    1.0
+14.0    1.0
+15.0    1.0
+16.0    1.0
+17.0    1.0
+18.0    1.0
+19.0    1.0
+20.0    1.0
+21.0    1.0
+22.0    1.0
+23.0    1.0
+24.0    1.0
+25.0    1.0
+Name: HighPred, dtype: float64
+  Equal Opportunity Disparity: 0.000
+
+🔹 Equalized Odds (TPR & FPR) by Total_Experience:
+ TPR (High Salary) by Group:
+ Total_Experience
+6.0     1.0
+7.0     1.0
+8.0     1.0
+10.0    1.0
+11.0    1.0
+12.0    1.0
+13.0    1.0
+14.0    1.0
+15.0    1.0
+16.0    1.0
+17.0    1.0
+18.0    1.0
+19.0    1.0
+20.0    1.0
+21.0    1.0
+22.0    1.0
+23.0    1.0
+24.0    1.0
+25.0    1.0
+Name: HighPred, dtype: float64
+ FPR (Low Salary) by Group:
+ Total_Experience
+0.0     0.000000
+1.0     0.000000
+2.0     0.000000
+3.0     0.000000
+4.0     0.000000
+5.0     0.000000
+6.0     0.146341
+7.0     0.177143
+8.0     0.140097
+9.0     0.148571
+10.0    0.510417
+11.0    0.483146
+12.0    0.469613
+13.0    0.556701
+14.0    0.551515
+15.0    0.612245
+16.0    0.716418
+17.0    0.750000
+18.0    0.677778
+19.0    0.701149
+20.0    0.720588
+21.0    0.783133
+22.0    0.641975
+23.0    0.764045
+24.0    0.706667
+25.0    0.678161
+Name: HighPred, dtype: float64
+  Equalized Odds Disparity: 0.783
+
+🔹 Fairness Check: Average Predicted Salary by Total_Experience_in_field_applied
+  Total_Experience_in_field_applied = 0: Avg Predicted Salary = 1333791.46
+  Total_Experience_in_field_applied = 1: Avg Predicted Salary = 1640177.99
+  Total_Experience_in_field_applied = 2: Avg Predicted Salary = 1762117.88
+  Total_Experience_in_field_applied = 3: Avg Predicted Salary = 2002880.70
+  Total_Experience_in_field_applied = 4: Avg Predicted Salary = 2100413.97
+  Total_Experience_in_field_applied = 5: Avg Predicted Salary = 2298854.97
+  Total_Experience_in_field_applied = 6: Avg Predicted Salary = 2433773.67
+  Total_Experience_in_field_applied = 7: Avg Predicted Salary = 2528787.27
+  Total_Experience_in_field_applied = 8: Avg Predicted Salary = 2553033.51
+  Total_Experience_in_field_applied = 9: Avg Predicted Salary = 2715747.84
+  Total_Experience_in_field_applied = 10: Avg Predicted Salary = 2785172.09
+  Total_Experience_in_field_applied = 11: Avg Predicted Salary = 2987375.60
+  Total_Experience_in_field_applied = 12: Avg Predicted Salary = 3023373.30
+  Total_Experience_in_field_applied = 13: Avg Predicted Salary = 3025278.43
+  Total_Experience_in_field_applied = 14: Avg Predicted Salary = 3021064.96
+  Total_Experience_in_field_applied = 15: Avg Predicted Salary = 3202977.86
+  Total_Experience_in_field_applied = 16: Avg Predicted Salary = 3370414.93
+  Total_Experience_in_field_applied = 17: Avg Predicted Salary = 3456380.69
+  Total_Experience_in_field_applied = 18: Avg Predicted Salary = 3487166.53
+  Total_Experience_in_field_applied = 19: Avg Predicted Salary = 3443163.27
+  Total_Experience_in_field_applied = 20: Avg Predicted Salary = 3136536.47
+  Total_Experience_in_field_applied = 21: Avg Predicted Salary = 3492809.41
+  Total_Experience_in_field_applied = 22: Avg Predicted Salary = 3047991.32
+  Total_Experience_in_field_applied = 23: Avg Predicted Salary = 3306458.45
+  Total_Experience_in_field_applied = 24: Avg Predicted Salary = 3112054.62
+  Total_Experience_in_field_applied = 25: Avg Predicted Salary = 3307083.61
+  Disparity between groups = 2159017.96
+
+🔹 Disparate Impact Ratio by Total_Experience_in_field_applied (min/max high salary rate)
+Total_Experience_in_field_applied
+0     0.179710
+1     0.273535
+2     0.290828
+3     0.359249
+4     0.402367
+5     0.501587
+6     0.548736
+7     0.585366
+8     0.613734
+9     0.702439
+10    0.719101
+11    0.763636
+12    0.804196
+13    0.777778
+14    0.813559
+15    0.866667
+16    0.916667
+17    0.888889
+18    0.867925
+19    0.927273
+20    0.800000
+21    0.942308
+22    0.828571
+23    0.846154
+24    1.000000
+25    1.000000
+Name: Predicted, dtype: float64
+  Overall Disparate Impact Ratio: 0.180
+
+🔹 Equal Opportunity (High Salary True Positives) by Total_Experience_in_field_applied:
+Total_Experience_in_field_applied
+0     1.0
+1     1.0
+2     1.0
+3     1.0
+4     1.0
+5     1.0
+6     1.0
+7     1.0
+8     1.0
+9     1.0
+10    1.0
+11    1.0
+12    1.0
+13    1.0
+14    1.0
+15    1.0
+16    1.0
+17    1.0
+18    1.0
+19    1.0
+20    1.0
+21    1.0
+22    1.0
+23    1.0
+24    1.0
+25    1.0
+Name: HighPred, dtype: float64
+  Equal Opportunity Disparity: 0.000
+
+🔹 Equalized Odds (TPR & FPR) by Total_Experience_in_field_applied:
+ TPR (High Salary) by Group:
+ Total_Experience_in_field_applied
+0     1.0
+1     1.0
+2     1.0
+3     1.0
+4     1.0
+5     1.0
+6     1.0
+7     1.0
+8     1.0
+9     1.0
+10    1.0
+11    1.0
+12    1.0
+13    1.0
+14    1.0
+15    1.0
+16    1.0
+17    1.0
+18    1.0
+19    1.0
+20    1.0
+21    1.0
+22    1.0
+23    1.0
+24    1.0
+25    1.0
+Name: HighPred, dtype: float64
+ FPR (Low Salary) by Group:
+ Total_Experience_in_field_applied
+0     0.103011
+1     0.177062
+2     0.178756
+3     0.233974
+4     0.273381
+5     0.381890
+6     0.415888
+7     0.451613
+8     0.497207
+9     0.587838
+10    0.600000
+11    0.593750
+12    0.662651
+13    0.643836
+14    0.661538
+15    0.666667
+16    0.741935
+17    0.666667
+18    0.461538
+19    0.714286
+20    0.592593
+21    0.850000
+22    0.684211
+23    0.714286
+24    1.000000
+25    1.000000
+Name: HighPred, dtype: float64
+  Equalized Odds Disparity: 0.897
+
+------------------------------------------------------------
+
+ Fairness-adjusted model with column info saved at: model/best_salary_model_with_types.pkl
+
+------------------------------------------------------------
+
+ Predicted salary variations for each candidate in test set:
+        Department   Education  ...  Total_Experience_in_field_applied  Predicted_Expected_CTC
+0               HR  Under Grad  ...                                  9              1982619.77
+1        Marketing   Doctorate  ...                                  0              1803826.01
+2        Marketing          PG  ...                                  3              1915495.43
+3     Analytics/BI  Under Grad  ...                                  8              1714617.60
+4            Sales        Grad  ...                                  9              2373714.16
+5   Top Management  Under Grad  ...                                 18              3332493.16
+6               HR          PG  ...                                  4              1570145.17
+7   Top Management        Grad  ...                                 13              2704992.73
+8       Healthcare          PG  ...                                  3              2932660.33
+9        Education        Grad  ...                                 13              1911239.47
+10          Others   Doctorate  ...                                 16              3277010.27
+11         Unknown   Doctorate  ...                                  0               789204.10
+12        Accounts  Under Grad  ...                                 20              1998516.25
+13     Engineering  Under Grad  ...                                  3               731912.23
+14       Marketing   Doctorate  ...                                  1              3387188.19
+15          Others  Under Grad  ...                                 12              3340225.64
+16         Banking  Under Grad  ...                                 10              1715581.08
+17          Others        Grad  ...                                  0               814036.80
+18           Sales   Doctorate  ...                                  3              1393453.96
+19              HR   Doctorate  ...                                  0              2788673.25
+
+[20 rows x 5 columns]
+
+------------------------------------------------------------
+
